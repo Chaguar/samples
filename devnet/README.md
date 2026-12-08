@@ -1,12 +1,12 @@
-# Fabric-X devnet
+# Chaguar devnet
 
-A self-contained Fabric-X network for local development and testing.
+A self-contained Chaguar network for local development and testing.
 
 **Canonical source:**
-[`fabric-x-samples/devnet`](https://github.com/hyperledger/fabric-x-samples/tree/main/devnet) —
+[`samples/devnet`](https://github.com/Chaguar/samples/tree/main/devnet) —
 copy the entire `devnet/` folder into your project to customize.
 
-For a (distributed) production deployment, please refer to [fabric-x-ansible-collection](https://github.com/LF-Decentralized-Trust-labs/fabric-x-ansible-collection).
+For a (distributed) production deployment, please refer to [ansible-collection](https://github.com/Chaguar/ansible-collection).
 
 ## What's included
 
@@ -16,16 +16,18 @@ For a (distributed) production deployment, please refer to [fabric-x-ansible-col
 | Committer stack | 6 per org   | Verifier, Validator, Coordinator, Sidecar, Query Service, PostgreSQL |
 | Organizations   | Org1 + Org2 | Both orgs are in the genesis block; Org2 committer stack is optional |
 
-Each committer stack also runs a one-shot `init-db` container (`committer init-db`) that creates the
+Each committer stack also runs a one-shot `init-db` container (`committer db init`) that creates the
 state database schema. Since committer v1.0.5 the validator no longer does this itself, so the
 validator and query service wait for `init-db` to complete. It is idempotent, and the all-in-one
 test-committer runs it internally.
 
 ## Version compatibility
 
-| Orderer | Committer | Tools  | Block Explorer |   PostgreSQL    |
-| :-----: | :-------: | :----: | :------------: | :-------------: |
-| v1.0.6  |  v1.0.7   | v1.0.3 |     v0.1.2     | 18.3-alpine3.23 |
+| Orderer | Committer | Chaguar tools | Block Explorer |   PostgreSQL    |
+| :-----: | :-------: | :-----------: | :------------: | :-------------: |
+|  v1.0.8 |  v1.0.8   |    v1.0.4     |     v0.1.3     | 18.3-alpine3.23 |
+
+Coming from an older devnet? Run `make purge` before starting.
 
 ## Quick start
 
@@ -70,8 +72,8 @@ broadcast. The mock orderer in dev mode does not check this, so test signing on 
 ### Block explorer (optional)
 
 A web UI for browsing blocks and transactions
-([fabric-x-block-explorer](https://github.com/LF-Decentralized-Trust-labs/fabric-x-block-explorer)).
-It runs as two containers (combined UI+backend, PostgreSQL) and joins the `fabric-x` Docker network,
+([block-explorer](https://github.com/Chaguar/block-explorer)).
+It runs as two containers (combined UI+backend, PostgreSQL) and joins the `chaguar` Docker network,
 so a stack must be running first:
 
 ```sh
@@ -119,10 +121,10 @@ services:
   my-app:
     # ...
     networks:
-      - fabric-x
+      - chaguar
 
 networks:
-  fabric-x:
+  chaguar:
     external: true
 ```
 
@@ -139,7 +141,7 @@ services:
   my-app:
     # ...
     networks:
-      - fabric-x
+      - chaguar
     depends_on:
       - committer-query-service
 ```
@@ -242,7 +244,7 @@ make stop      # or make purge
 ## Differences from a production network
 
 This is a development network. Use
-[fabric-x-ansible-collection](https://github.com/LF-Decentralized-Trust-labs/fabric-x-ansible-collection)
+[ansible-collection](https://github.com/Chaguar/ansible-collection)
 or similar for production deployments. However if you choose to use this as inspiration for a real deployment,
 pay close attention to at least the following points.
 
@@ -264,7 +266,7 @@ pay close attention to at least the following points.
   throughput, and the verifier has more parallelism and a shorter batch cutoff than its defaults.
   The configs set only what is required or differs from the upstream defaults. For every other
   option, see the committer's commented
-  [config samples](https://github.com/hyperledger/fabric-x-committer/tree/v1.0.7/cmd/config/samples)
-  and [performance tuning guide](https://github.com/hyperledger/fabric-x-committer/blob/v1.0.7/docs/performance-tuning.md),
+  [config samples](https://github.com/Chaguar/committer/tree/v1.0.8/cmd/config/samples)
+  and [performance tuning guide](https://github.com/Chaguar/committer/blob/v1.0.8/docs/performance-tuning.md),
   and the orderer's commented
-  [config template](https://github.com/hyperledger/fabric-x-orderer/blob/v1.0.6/config/sample/local_config.yaml).
+  [config template](https://github.com/Chaguar/orderer/blob/v1.0.8/config/sample/local_config.yaml).

@@ -1,4 +1,4 @@
-# Configuration for the fabric-x block explorer (https://github.com/LF-Decentralized-Trust-labs/fabric-x-block-explorer)
+# Configuration for the Chaguar block explorer (https://github.com/Chaguar/block-explorer)
 # The explorer container reads it via EXPLORER_CONFIG_PATH, set in compose.block-explorer.yaml.
 
 database:

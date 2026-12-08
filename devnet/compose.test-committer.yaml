@@ -1,17 +1,17 @@
-name: fabric-x
+name: chaguar
 
-# Single-container Fabric-X dev setup: built-in orderer, committer, and database.
+# Single-container chaguar dev setup: built-in orderer, committer, and database.
 # Run `make init` first to generate crypto and genesis block, then `make start-dev`.
 # After startup run `make init-namespace-org1` to create the application namespace.
 
 networks:
-  fabric-x:
-    name: fabric-x
+  chaguar:
+    name: chaguar
     driver: bridge
 
 services:
   test-committer:
-    image: docker.io/hyperledger/fabric-x-committer-test-node:1.0.7
+    image: docker.io/lfdtchaguar/committer-test-node:1.0.8
     pull_policy: missing
     restart: unless-stopped
     container_name: test-committer
@@ -63,15 +63,15 @@ services:
       SC_QUERY_DATABASE_PASSWORD: "postgres"
       SC_QUERY_DATABASE_DATABASE: "postgres"
     healthcheck:
-      # Query service and built-in orderer: the orderer can come up after the query service.
-      test: ["CMD-SHELL", "nc -z localhost 7001 && nc -z localhost 7050"]
+      # gRPC health of all five committer services plus the built-in mock orderer.
+      test: ["CMD-SHELL", "/root/bin/healthcheck && nc -z localhost 7050"]
       interval: 2s
-      timeout: 3s
+      timeout: 5s
       retries: 30
       start_period: 10s
       start_interval: 1s
     networks:
-      fabric-x:
+      chaguar:
         aliases:
           - committer-sidecar # sidecar notifications endpoint (TLS SAN on committer-test cert)
           - committer-query-service # query service endpoint

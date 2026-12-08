@@ -33,7 +33,7 @@ ANVIL_CHAIN_ID="${ANVIL_CHAIN_ID:-31337}"
 ANVIL_RPC="http://127.0.0.1:${ANVIL_PORT}"
 ANVIL_LOG="${EVM_DIR}/anvil.log"
 ANVIL_IMAGE="${ANVIL_IMAGE:-ghcr.io/foundry-rs/foundry:v1.8.1}"
-# The app containers' network (fabric_test, or devnet's fabric-x for PLATFORM=xevm): anvil joins it
+# The app containers' network (fabric_test, or devnet's chaguar for PLATFORM=xevm): anvil joins it
 # so the nodes reach it as http://anvil:8545 by container name.
 ANVIL_NETWORK="${TOKENS_NETWORK_NAME:-fabric_test}"
 CONTAINER_CLI="${CONTAINER_CLI:-docker}"

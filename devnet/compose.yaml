@@ -1,13 +1,13 @@
-name: fabric-x
+name: chaguar
 
-# Fabric-X: 4-party Arma orderer (16 containers) + Org1 committer stack (6 containers + a one-shot init-db).
+# chaguar: 4-party Arma orderer (16 containers) + Org1 committer stack (6 containers + a one-shot init-db).
 # Run `make init` first to generate crypto material and the genesis block.
 # Start: make start
 # Add Org2: docker compose -f compose.yaml -f compose.org2.yaml up -d
 
 networks:
-  fabric-x:
-    name: fabric-x
+  chaguar:
+    name: chaguar
     driver: bridge
 
 services:
@@ -15,7 +15,7 @@ services:
 
   orderer-party1-router:
     container_name: orderer-party1-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -39,11 +39,11 @@ services:
       orderer-party1-assembler:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party1-batcher:
     container_name: orderer-party1-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -71,11 +71,11 @@ services:
       orderer-party4-consenter:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party1-consenter:
     container_name: orderer-party1-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -94,11 +94,11 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party1-assembler:
     container_name: orderer-party1-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -122,13 +122,13 @@ services:
       orderer-party1-batcher:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   # ─── Orderer Party 2 ───────────────────────────────────────────────────────
 
   orderer-party2-router:
     container_name: orderer-party2-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -152,11 +152,11 @@ services:
       orderer-party2-assembler:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party2-batcher:
     container_name: orderer-party2-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -184,11 +184,11 @@ services:
       orderer-party4-consenter:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party2-consenter:
     container_name: orderer-party2-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -207,11 +207,11 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party2-assembler:
     container_name: orderer-party2-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -235,13 +235,13 @@ services:
       orderer-party2-batcher:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   # ─── Orderer Party 3 ───────────────────────────────────────────────────────
 
   orderer-party3-router:
     container_name: orderer-party3-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -265,11 +265,11 @@ services:
       orderer-party3-assembler:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party3-batcher:
     container_name: orderer-party3-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -297,11 +297,11 @@ services:
       orderer-party4-consenter:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party3-consenter:
     container_name: orderer-party3-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -320,11 +320,11 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party3-assembler:
     container_name: orderer-party3-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -348,13 +348,13 @@ services:
       orderer-party3-batcher:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   # ─── Orderer Party 4 ───────────────────────────────────────────────────────
 
   orderer-party4-router:
     container_name: orderer-party4-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -378,11 +378,11 @@ services:
       orderer-party4-assembler:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party4-batcher:
     container_name: orderer-party4-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -410,11 +410,11 @@ services:
       orderer-party4-consenter:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party4-consenter:
     container_name: orderer-party4-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -433,11 +433,11 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   orderer-party4-assembler:
     container_name: orderer-party4-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -461,7 +461,7 @@ services:
       orderer-party4-batcher:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   # ─── Org1 committer stack ───────────────────────────────────────────────────
 
@@ -483,27 +483,27 @@ services:
       start_period: 5s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   # One-shot: creates the state DB tables and system namespaces. Since committer v1.0.5 the
   # validator no longer does this itself, so it must complete before validator/query start.
   # Safe to re-run; it exits 0 when the schema already exists.
   committer-init-db:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: "no"
     user: "${UID:-1000}:${GID:-1000}"
-    command: init-db --config=/config/validator.yaml
+    command: db init --config=/config/validator.yaml
     volumes:
       - ./config/committer-validator.yaml:/config/validator.yaml:ro,Z
     depends_on:
       committer-db:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   committer-verifier:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -520,10 +520,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-validator:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -545,10 +545,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-coordinator:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -570,10 +570,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-sidecar:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -606,10 +606,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-query-service:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -633,4 +633,4 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar

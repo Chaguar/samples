@@ -5,8 +5,8 @@
 #   docker compose -f compose.yaml -f compose.org2.yaml up -d
 
 networks:
-  fabric-x:
-    name: fabric-x
+  chaguar:
+    name: chaguar
 
 services:
   committer-org2-db:
@@ -27,15 +27,15 @@ services:
       start_period: 5s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   # One-shot DB schema init (required since committer v1.0.5); see compose.yaml.
   committer-org2-init-db:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: "no"
     user: "${UID:-1000}:${GID:-1000}"
-    command: init-db --config=/config/validator.yaml
+    command: db init --config=/config/validator.yaml
     volumes:
       - ./config/committer-validator.yaml:/config/validator.yaml:ro,Z
     environment:
@@ -44,10 +44,10 @@ services:
       committer-org2-db:
         condition: service_healthy
     networks:
-      - fabric-x
+      - chaguar
 
   committer-org2-verifier:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -64,10 +64,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-org2-validator:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -91,10 +91,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-org2-coordinator:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -119,10 +119,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-org2-sidecar:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -158,10 +158,10 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar
 
   committer-org2-query-service:
-    image: ghcr.io/hyperledger/fabric-x-committer:1.0.7
+    image: ghcr.io/chaguar/committer:1.0.8
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -187,4 +187,4 @@ services:
       start_period: 10s
       start_interval: 1s
     networks:
-      - fabric-x
+      - chaguar

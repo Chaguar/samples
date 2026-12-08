@@ -1,4 +1,4 @@
-name: fabric-x-evm
+name: chaguar-evm
 
 # EVM JSON-RPC gateway.
 #
@@ -11,14 +11,14 @@ name: fabric-x-evm
 
 services:
   gateway:
-    image: ghcr.io/hyperledger/fabric-x-evm:0.2.2
+    image: ghcr.io/chaguar/evm:0.2.5
     restart: unless-stopped
     container_name: gateway
     user: "${UID:-1000}:${GID:-1000}"
     command: ["start", "--config", "/config/gateway-conf.yaml"]
     networks:
       - default
-      - fabric-x
+      - chaguar
     ports:
       - "127.0.0.1:8545:8545"
     volumes:
@@ -43,13 +43,13 @@ services:
         condition: service_healthy
 
   endorser-org2:
-    image: ghcr.io/hyperledger/fabric-x-evm:0.2.2
+    image: ghcr.io/chaguar/evm:0.2.5
     restart: unless-stopped
     container_name: endorser-org2
     user: "${UID:-1000}:${GID:-1000}"
     command: ["start", "--config", "/config/endorser-org2-conf.yaml"]
     networks:
-      fabric-x:
+      chaguar:
         aliases:
           - endorser.org2.example.com
     volumes:
@@ -68,5 +68,5 @@ services:
       start_period: 10s
 
 networks:
-  fabric-x:
+  chaguar:
     external: true

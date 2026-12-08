@@ -12,6 +12,7 @@ Parties:
     TLSCACerts:
       - /crypto/ordererOrganizations/orderer-org-1/msp/tlscacerts/tlsca.orderer-org-1-cert.pem
     RouterConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-1/orderers/party1/router.orderer-org-1/msp/signcerts/router.orderer-org-1-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-1/orderers/party1/router.orderer-org-1/tls/server.crt
       Host: orderer-party1-router
       Port: 7050
@@ -27,6 +28,7 @@ Parties:
       Host: orderer-party1-consenter
       Port: 7052
     AssemblerConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-1/orderers/party1/assembler.orderer-org-1/msp/signcerts/assembler.orderer-org-1-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-1/orderers/party1/assembler.orderer-org-1/tls/server.crt
       Host: orderer-party1-assembler
       Port: 7053
@@ -37,6 +39,7 @@ Parties:
     TLSCACerts:
       - /crypto/ordererOrganizations/orderer-org-2/msp/tlscacerts/tlsca.orderer-org-2-cert.pem
     RouterConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-2/orderers/party2/router.orderer-org-2/msp/signcerts/router.orderer-org-2-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-2/orderers/party2/router.orderer-org-2/tls/server.crt
       Host: orderer-party2-router
       Port: 7150
@@ -52,6 +55,7 @@ Parties:
       Host: orderer-party2-consenter
       Port: 7152
     AssemblerConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-2/orderers/party2/assembler.orderer-org-2/msp/signcerts/assembler.orderer-org-2-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-2/orderers/party2/assembler.orderer-org-2/tls/server.crt
       Host: orderer-party2-assembler
       Port: 7153
@@ -62,6 +66,7 @@ Parties:
     TLSCACerts:
       - /crypto/ordererOrganizations/orderer-org-3/msp/tlscacerts/tlsca.orderer-org-3-cert.pem
     RouterConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-3/orderers/party3/router.orderer-org-3/msp/signcerts/router.orderer-org-3-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-3/orderers/party3/router.orderer-org-3/tls/server.crt
       Host: orderer-party3-router
       Port: 7250
@@ -77,6 +82,7 @@ Parties:
       Host: orderer-party3-consenter
       Port: 7252
     AssemblerConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-3/orderers/party3/assembler.orderer-org-3/msp/signcerts/assembler.orderer-org-3-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-3/orderers/party3/assembler.orderer-org-3/tls/server.crt
       Host: orderer-party3-assembler
       Port: 7253
@@ -87,6 +93,7 @@ Parties:
     TLSCACerts:
       - /crypto/ordererOrganizations/orderer-org-4/msp/tlscacerts/tlsca.orderer-org-4-cert.pem
     RouterConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-4/orderers/party4/router.orderer-org-4/msp/signcerts/router.orderer-org-4-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-4/orderers/party4/router.orderer-org-4/tls/server.crt
       Host: orderer-party4-router
       Port: 7350
@@ -102,6 +109,7 @@ Parties:
       Host: orderer-party4-consenter
       Port: 7352
     AssemblerConfig:
+      SignCert: /crypto/ordererOrganizations/orderer-org-4/orderers/party4/assembler.orderer-org-4/msp/signcerts/assembler.orderer-org-4-cert.pem
       TLSCert: /crypto/ordererOrganizations/orderer-org-4/orderers/party4/assembler.orderer-org-4/tls/server.crt
       Host: orderer-party4-assembler
       Port: 7353
@@ -122,7 +130,9 @@ Consensus:
     leaderheartbeatcount: 10
     numofticksbehindbeforesyncing: 10
     collecttimeout: 1s
-    requestmaxbytes: 1048576
+    # 4 MiB instead of the 1 MiB default, to prepare for ML-DSA: its certificates are ~10x larger, and
+    # config TXs carry every certificate several times. Keep equal to Batching.RequestMaxBytes.
+    requestmaxbytes: 4194304
     requestpoolsubmittimeout: 5s
 
 Batching:
@@ -134,6 +144,7 @@ Batching:
   BatchSize:
     MaxMessageCount: 10000
     AbsoluteMaxBytes: 10485760
-  RequestMaxBytes: 1048576
+  # 4 MiB to prepare for ML-DSA, see Consensus.SmartBFT.requestmaxbytes.
+  RequestMaxBytes: 4194304
 
 MaxPartyID: 4

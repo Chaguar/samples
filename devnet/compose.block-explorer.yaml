@@ -1,12 +1,12 @@
 # Copyright IBM Corp. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-# A block explorer for Fabric-X (see:
-# https://github.com/LF-Decentralized-Trust-labs/fabric-x-block-explorer).
+# A block explorer for chaguar (see:
+# https://github.com/Chaguar/block-explorer).
 #
 # Open the UI at http://localhost:3000.
 networks:
-  fabric-x:
+  chaguar:
     external: true
 
 services:
@@ -31,7 +31,7 @@ services:
 
   explorer:
     container_name: fabric-explorer
-    image: ghcr.io/lf-decentralized-trust-labs/fabric-x-block-explorer:0.1.2
+    image: ghcr.io/chaguar/block-explorer:0.1.3
     pull_policy: missing
     restart: unless-stopped
     ports:
@@ -62,4 +62,4 @@ services:
         condition: service_healthy
     networks:
       - default
-      - fabric-x
+      - chaguar

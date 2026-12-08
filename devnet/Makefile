@@ -2,8 +2,8 @@
 FABRICX_DIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
 # Container images
-TOOLS_IMAGE          ?= ghcr.io/hyperledger/fabric-x-tools:1.0.3
-ORDERER_IMAGE        ?= ghcr.io/hyperledger/fabric-x-orderer:1.0.6
+TOOLS_IMAGE          ?= ghcr.io/chaguar/chaguar-tools:1.0.4
+ORDERER_IMAGE        ?= ghcr.io/hyperledger/fabric-x-orderer:1.0.8
 
 UID := $(shell id -u)
 GID := $(shell id -g)
@@ -18,7 +18,7 @@ COMPOSE_OVERRIDE ?=
 # Namespace init defaults — override on the command line or per-target below
 NS      ?= mynamespace
 POLICY  ?= AND('Org1MSP.member','Org2MSP.member')
-NETWORK ?= fabric-x
+NETWORK ?= chaguar
 
 # ─── Init ───────────────────────────────────────────────────────────────────
 
@@ -126,7 +126,7 @@ purge-dev: stop-explorer
 		/data/explorer/db 2>/dev/null || true
 
 # ─── Block explorer ─────────────────────────────────────────────────────────
-# Web UI for browsing blocks and transactions. Joins the external fabric-x
+# Web UI for browsing blocks and transactions. Joins the external chaguar
 # network, so start a stack first. Open the UI at http://localhost:3000.
 
 .PHONY: start-explorer
