@@ -292,11 +292,7 @@ func (s *endorserSetup) waitForValue(t *testing.T, key, expected string, timeout
 // Args: [key, value] to write, [key] to read. Anything else returns BadRequest.
 type kvExecutor struct{}
 
-func (kvExecutor) Execute(_ context.Context, newStore service.StoreFactory, inv endorsement.Invocation) (endorsement.ExecutionResult, error) {
-	store, err := newStore(0)
-	if err != nil {
-		return endorsement.ExecutionResult{}, fmt.Errorf("simulation store: %w", err)
-	}
+func (kvExecutor) Execute(_ context.Context, store service.StateStore, inv endorsement.Invocation) (endorsement.ExecutionResult, error) {
 	switch len(inv.Args) {
 	case 1: // read
 		val, err := store.GetState(string(inv.Args[0]))

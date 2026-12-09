@@ -19,13 +19,7 @@ import (
 type SampleExecutor struct{}
 
 // Execute implements the service.Executor inteface.
-func (SampleExecutor) Execute(ctx context.Context, newStore service.StoreFactory, inv endorsement.Invocation) (endorsement.ExecutionResult, error) {
-	// Create a simulation store at the current blockheight.
-	store, err := newStore(0)
-	if err != nil {
-		return endorsement.ExecutionResult{}, fmt.Errorf("simulation store: %w", err)
-	}
-
+func (SampleExecutor) Execute(ctx context.Context, store service.StateStore, inv endorsement.Invocation) (endorsement.ExecutionResult, error) {
 	if len(inv.Args) == 0 {
 		return endorsement.BadRequest("no function specified"), nil
 	}
@@ -38,7 +32,7 @@ func (SampleExecutor) Execute(ctx context.Context, newStore service.StoreFactory
 			return endorsement.BadRequest("usage: get [key]"), nil
 		}
 
-		// GetState retrieves the state at the requested blockheight (latest by default).
+		// GetState retrieves the state at the current blockheight.
 		// The store is consistent, so that the state doesn't change as new blocks come in.
 		res, err := store.GetState(string(inv.Args[1]))
 		if err != nil {

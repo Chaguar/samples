@@ -88,13 +88,13 @@ The `Executor` interface is the only thing you need to implement to add your own
 
 ```go
 type Executor interface {
-    Execute(ctx context.Context, newStore StoreFactory, inv endorsement.Invocation) (endorsement.ExecutionResult, error)
+    Execute(ctx context.Context, store StateStore, inv endorsement.Invocation) (endorsement.ExecutionResult, error)
 }
 ```
 
 The included [`SampleExecutor`](./cmd/endorser/executor.go) is a simple key/value getter and setter
-— about 40 lines. It reads from and writes to the `SimulationStore`, which captures the read/write
-set that the endorser will sign.
+— about 40 lines. It reads from and writes to the `StateStore` it is given: a simulation over the
+state at the current block height, which captures the read/write set that the endorser will sign.
 
 To plug in your own executor, edit [`cmd/endorser/main.go`](./cmd/endorser/main.go) and add it to
 the `executors` map:
