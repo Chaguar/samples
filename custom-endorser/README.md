@@ -1,7 +1,7 @@
 # Custom Endorser Example
 
 This example shows how to build a custom endorser application using the
-[fabric-x-sdk](https://github.com/hyperledger/fabric-x-sdk/). An endorser is like a peer executing chaincode in
+[Chaguar SDK](https://github.com/Chaguar/sdk). An endorser is like a peer executing chaincode in
 classic Fabric: it receives transaction proposals, reads and writes world state through a
 `SimulationStore`, and returns signed read/write sets. Unlike chaincode, it runs as a standalone
 gRPC service — outside the peer, in your own process.
@@ -88,13 +88,13 @@ The `Executor` interface is the only thing you need to implement to add your own
 
 ```go
 type Executor interface {
-    Execute(ctx context.Context, newStore StoreFactory, inv endorsement.Invocation) (endorsement.ExecutionResult, error)
+    Execute(ctx context.Context, store StateStore, inv endorsement.Invocation) (endorsement.ExecutionResult, error)
 }
 ```
 
 The included [`SampleExecutor`](./cmd/endorser/executor.go) is a simple key/value getter and setter
-— about 40 lines. It reads from and writes to the `SimulationStore`, which captures the read/write
-set that the endorser will sign.
+— about 40 lines. It reads from and writes to the `StateStore` it is given: a simulation over the
+state at the current block height, which captures the read/write set that the endorser will sign.
 
 To plug in your own executor, edit [`cmd/endorser/main.go`](./cmd/endorser/main.go) and add it to
 the `executors` map:
@@ -152,8 +152,8 @@ ENDORSER_SERVER_ENDPOINT_PORT=8080 ./bin/endorser -c sampleconfig/endorser1.yaml
 
 ## Core Dependencies
 
-- [`fabric-x-sdk`](https://github.com/hyperledger/fabric-x-sdk) — endorsement building, block
+- [`sdk`](https://github.com/Chaguar/sdk) — endorsement building, block
   delivery, identity, versioned state
-- [`fabric-x-committer`](https://github.com/hyperledger/fabric-x-committer) — `utils/connection`
+- [`committer`](https://github.com/Chaguar/committer) — `utils/serve`
   for gRPC server setup
-- [`fabric-x-common`](https://github.com/hyperledger/fabric-x-common) — config parsing
+- [`common`](https://github.com/Chaguar/common) — config parsing

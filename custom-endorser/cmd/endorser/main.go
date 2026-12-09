@@ -13,11 +13,11 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/Chaguar/committer/utils/serve"
+	"github.com/Chaguar/common/common/viperutil"
+	"github.com/Chaguar/samples/custom-endorser/config"
+	"github.com/Chaguar/samples/custom-endorser/service"
 	"github.com/hyperledger/fabric-lib-go/common/flogging"
-	"github.com/hyperledger/fabric-x-committer/utils/serve"
-	"github.com/hyperledger/fabric-x-common/common/viperutil"
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/config"
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/service"
 	"github.com/spf13/cobra"
 )
 
@@ -27,11 +27,11 @@ func main() {
 
 	cmd := &cobra.Command{
 		Use:   "endorser",
-		Short: "Endorser - Example Fabric or Fabric-X endorser service",
+		Short: "Endorser - Example Fabric or Chaguar endorser service",
 		Long: `Endorser exposes the Fabric ProcessProposal endpoint and synchronizes its
 world state with a committing peer. It can create endorsed read/write sets for either
-Fabric or Fabric-X. This enables an alternative deployment model to chaincode for Fabric,
-and make is possible to add chaincode-like functionality to Fabric-X networks.`,
+Fabric or Chaguar. This enables an alternative deployment model to chaincode for Fabric,
+and make is possible to add chaincode-like functionality to Chaguar networks.`,
 		RunE: run,
 	}
 

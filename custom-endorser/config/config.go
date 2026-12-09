@@ -12,8 +12,8 @@ import (
 	"net"
 	"strconv"
 
+	"github.com/Chaguar/committer/utils/serve"
 	"github.com/hyperledger/fabric-lib-go/common/flogging"
-	"github.com/hyperledger/fabric-x-committer/utils/serve"
 	"github.com/hyperledger/fabric-x-sdk/network"
 )
 
@@ -25,7 +25,7 @@ type Config struct {
 	// Server is the main gRPC server configuration with TLS, rate limiting, etc.
 	Server *serve.ServerConfig `mapstructure:"server"`
 
-	// Committer is a client connection to a committing peer (sidecar in case of fabric-x).
+	// Committer is a client connection to a committing peer (sidecar in case of Chaguar).
 	Committer ClientConfig `mapstructure:"committer,omitempty"`
 
 	// Identity is optional Fabric MSP identity configuration

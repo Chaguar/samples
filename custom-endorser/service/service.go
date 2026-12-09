@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/Chaguar/committer/utils/serve"
 	"github.com/hyperledger/fabric-protos-go-apiv2/peer"
-	"github.com/hyperledger/fabric-x-committer/utils/serve"
 	sdk "github.com/hyperledger/fabric-x-sdk"
 	"github.com/hyperledger/fabric-x-sdk/blocks"
 	"github.com/hyperledger/fabric-x-sdk/endorsement"
@@ -45,8 +45,9 @@ type Service struct {
 }
 
 type Executor interface {
-	// Execute takes a chaincode-style invocation and a StoreFactory, and returns a read/write set, status, payload and optional event.
-	Execute(context.Context, StoreFactory, endorsement.Invocation) (endorsement.ExecutionResult, error)
+	// Execute takes a chaincode-style invocation and a StateStore holding the state at the
+	// current block height, and returns a read/write set, status, payload and optional event.
+	Execute(context.Context, StateStore, endorsement.Invocation) (endorsement.ExecutionResult, error)
 }
 
 // StateStore reads from the world state and captures reads and writes.
@@ -55,13 +56,8 @@ type StateStore interface {
 	GetState(key string) ([]byte, error)
 	PutState(key string, value []byte) error
 	DelState(key string) error
-	AddLog(address []byte, topics [][]byte, data []byte)
 	Result() blocks.ReadWriteSet
 }
-
-// StoreFactory creates a SimulationStore at the given block height.
-// Pass 0 for current state.
-type StoreFactory func(blockNum uint64) (StateStore, error)
 
 // ServiceConfig is the minimal configuration needed to construct a Service.
 // It contains only what the service itself uses — callers map their own
@@ -186,13 +182,21 @@ func (s *Service) ProcessProposal(ctx context.Context, prop *peer.SignedProposal
 		inv.ChaincodeVersion = "1.0"
 	}
 
-	// build a factory that closes over the per-request context and namespace
-	newStore := func(blockNum uint64) (StateStore, error) {
-		return state.NewSimulationStore(ctx, s.readDB, inv.Namespace, blockNum, s.monotonicVersions)
+	// Simulate against a snapshot of the state at the current block height: it does not change
+	// as new blocks come in, so all reads of this transaction are consistent.
+	blockNum, err := s.readDB.BlockNumber(ctx)
+	if err != nil {
+		return nil, status.Error(codes.Internal, fmt.Sprintf("block height: %s", err.Error()))
 	}
+	snap, err := s.readDB.SnapshotAt(ctx, blockNum)
+	if err != nil {
+		return nil, status.Error(codes.Internal, fmt.Sprintf("state snapshot: %s", err.Error()))
+	}
+	defer snap.Close() //nolint:errcheck // a read-only snapshot has nothing to flush
+	store := state.NewSimulationStore(snap, inv.Namespace, blockNum, s.monotonicVersions)
 
 	// execute the transaction
-	res, err := executor.Execute(ctx, newStore, inv)
+	res, err := executor.Execute(ctx, store, inv)
 	if err != nil {
 		return nil, status.Error(codes.Internal, err.Error())
 	}
