@@ -24,7 +24,7 @@ DEVNET := $(abspath ../devnet)
 
 # xdev's app containers join devnet's own network instead of the fabric_test network the other
 # platforms create themselves.
-export TOKENS_NETWORK_NAME=fabric-x
+export TOKENS_NETWORK_NAME=chaguar
 
 # Install the utilities needed to run the components on the targeted remote hosts (e.g. make install-prerequisites).
 .PHONY: install-prerequisites-fabric

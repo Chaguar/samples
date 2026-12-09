@@ -17,7 +17,7 @@ export CONF_ROOT
 DEVNET := $(abspath ../devnet)
 
 # The app containers and anvil join devnet's own network.
-export TOKENS_NETWORK_NAME=fabric-x
+export TOKENS_NETWORK_NAME=chaguar
 
 # Only endorser1 runs on devnet (compose-endorser2.yml is fabric3/evm only), so one EVM
 # endorsement is all the nodes can collect.

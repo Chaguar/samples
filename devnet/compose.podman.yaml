@@ -1,6 +1,6 @@
 # Rootless Podman override — load with COMPOSE_OVERRIDE="-f compose.podman.yaml"
 #
-# Sets user: "0:0" on all fabric-x services. In rootless Podman, container UID 0
+# Sets user: "0:0" on all chaguar services. In rootless Podman, container UID 0
 # maps to the host user (not host root), so this is secure and lets containers
 # access host-user-owned crypto and data directories without subUID conflicts.
 #

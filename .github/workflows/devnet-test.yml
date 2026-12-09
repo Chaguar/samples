@@ -52,9 +52,9 @@ jobs:
       - name: Verify no failed or unhealthy containers
         run: |
           # One-shot containers (init-db) exit 0 by design; any other exit is a failure.
-          failed=$(docker ps -a --filter label=com.docker.compose.project=fabric-x --filter status=exited --format '{{.Names}} {{.Status}}' | grep -v 'Exited (0)' || true)
+          failed=$(docker ps -a --filter label=com.docker.compose.project=chaguar --filter status=exited --format '{{.Names}} {{.Status}}' | grep -v 'Exited (0)' || true)
           [ -z "$failed" ] || { echo "Failed containers detected:"; echo "$failed"; docker ps -a; exit 1; }
-          unhealthy=$(docker ps --filter label=com.docker.compose.project=fabric-x --filter health=unhealthy -q)
+          unhealthy=$(docker ps --filter label=com.docker.compose.project=chaguar --filter health=unhealthy -q)
           [ -z "$unhealthy" ] || { echo "Unhealthy containers detected:"; docker ps; exit 1; }
 
       - name: Purge
@@ -62,7 +62,7 @@ jobs:
 
       - name: Verify all containers removed
         run: |
-          remaining=$(docker ps --filter label=com.docker.compose.project=fabric-x -q)
+          remaining=$(docker ps --filter label=com.docker.compose.project=chaguar -q)
           [ -z "$remaining" ] || { echo "Containers still running after purge:"; docker ps; exit 1; }
 
       - name: Dump logs on failure

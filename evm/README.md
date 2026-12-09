@@ -1,9 +1,9 @@
-# fabric-x-evm
+# Chaguar EVM
 
-Run Solidity smart contracts on Fabric-X. Fabric-x-evm exposes a
+Run Solidity smart contracts on Chaguar. Chaguar EVM exposes a
 standard Ethereum JSON-RPC endpoint, so your existing contracts, tools
 (Hardhat, Foundry, MetaMask), and workflows work without modification — while
-the chain underneath gives you Fabric-X's high throughput and low latency, permissioned access
+the chain underneath gives you Chaguar's high throughput and low latency, permissioned access
 control, and enterprise-grade consensus.
 
 ## Prerequisites
@@ -21,7 +21,7 @@ If you only need an Ethereum-compatible RPC endpoint to develop or test against
 container is enough:
 
 ```shell
-docker run --rm -p 8545:8545 ghcr.io/hyperledger/fabric-x-evm:0.2.2 testnode
+docker run --rm -p 8545:8545 ghcr.io/chaguar/evm:0.2.5 testnode
 ```
 
 The node is then available at `http://localhost:8545` (chain ID `31337`) with
@@ -30,7 +30,7 @@ similar tools work out of the box.
 
 ## Quick start
 
-Stand up a full Fabric-X EVM network with a block explorer in two commands:
+Stand up a full Chaguar EVM network with a block explorer in two commands:
 
 ```shell
 make init     # generate crypto material (one-time)
@@ -51,7 +51,7 @@ curl -s http://localhost:8545 \
 The block explorer is at **http://localhost:8000** (may take a minute to fully load).
 
 To also browse raw Fabric blocks and transactions (not EVM-translated), start the
-[fabric-x block explorer](https://github.com/LF-Decentralized-Trust-labs/fabric-x-block-explorer)
+[Chaguar block explorer](https://github.com/Chaguar/block-explorer)
 alongside any running stack:
 
 ```shell
@@ -106,7 +106,7 @@ the rest straight from the browser, with no extra tooling. Prefer clicking?
 Open the contract's **Contract → Verify & publish** tab and paste
 [src/Token.sol](src/Token.sol) instead.
 
-**You're now running your own Fabric-X EVM network.** Deploy your own contracts
+**You're now running your own Chaguar EVM network.** Deploy your own contracts
 with any tooling you're familiar with.
 
 ### Add to MetaMask _(optional)_
@@ -125,9 +125,9 @@ open the extension → your account → Add Wallet → Private Key, and enter
 > state, reset the account: Settings → Developer tools → Delete activity and nonce data.
 
 Open the token URL from the deploy step. Scroll to the bottom and click
-**"Add Fabric-X EVM"** to add the network to MetaMask (only needed once):
+**"Add Chaguar EVM"** to add the network to MetaMask (only needed once):
 
-![Add Fabric-X EVM](add_network.png)
+![Add Chaguar EVM](add_network.png)
 
 Then click the MetaMask logo next to the token contract address to add the
 token to your wallet:
@@ -162,7 +162,7 @@ your custom `CHAIN_ID`).
 
 ```javascript
 networks: {
-  fabricx: {
+  chaguar: {
     url: "http://localhost:8545",
     chainId: 4011,
     accounts: ["0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"]
@@ -174,18 +174,18 @@ networks: {
 
 ```toml
 [rpc_endpoints]
-fabricx = "http://localhost:8545"
+chaguar = "http://localhost:8545"
 ```
 
 ```shell
-forge create --rpc-url fabricx \
+forge create --rpc-url chaguar \
   --private-key 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d \
   src/MyContract.sol:MyContract
 ```
 
-To learn more about Fabric-X, visit the
-[fabric-x](https://github.com/hyperledger/fabric-x) and
-[fabric-x-evm](https://github.com/hyperledger/fabric-x-evm) repositories.
+To learn more about Chaguar, visit the
+[chaguar](https://github.com/Chaguar/chaguar) and
+[evm](https://github.com/Chaguar/evm) repositories.
 
 ## Alternative runtimes
 
