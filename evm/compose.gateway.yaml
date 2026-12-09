@@ -5,7 +5,7 @@ name: chaguar-evm
 # Org1 runs the gateway with its endorser embedded; Org2 runs a standalone
 # endorser that the gateway dials for its signature on every transaction.
 #
-# Requires the Fabric-X network (devnet) to be running first:
+# Requires the Chaguar network (devnet) to be running first:
 #   make start-node   start network + gateway (port 8545)
 #   make start        start network + gateway + block explorer
 

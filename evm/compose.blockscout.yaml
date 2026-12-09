@@ -124,14 +124,14 @@ services:
       NEXT_PUBLIC_APP_PORT: "8000"
       NEXT_PUBLIC_APP_PROTOCOL: http
       NEXT_PUBLIC_NETWORK_ID: "${CHAIN_ID:-4011}"
-      NEXT_PUBLIC_NETWORK_NAME: Fabric-X
-      NEXT_PUBLIC_NETWORK_SHORT_NAME: FabX
+      NEXT_PUBLIC_NETWORK_NAME: Chaguar EVM
+      NEXT_PUBLIC_NETWORK_SHORT_NAME: Chaguar
       FAVICON_MASTER_URL: https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/hyperledger/icon.svg
       NEXT_PUBLIC_NETWORK_ICON: https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/hyperledger/icon.svg
       NEXT_PUBLIC_NETWORK_LOGO: https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/hyperledger/icon.svg
       NEXT_PUBLIC_NETWORK_RPC_URL: http://localhost:8545 # Used for "add to metamask".
-      NEXT_PUBLIC_NETWORK_CURRENCY_NAME: "Fabric-X Token"
-      NEXT_PUBLIC_NETWORK_CURRENCY_SYMBOL: "FAB"
+      NEXT_PUBLIC_NETWORK_CURRENCY_NAME: "Chaguar Token"
+      NEXT_PUBLIC_NETWORK_CURRENCY_SYMBOL: "CHG"
       NEXT_PUBLIC_NETWORK_CURRENCY_DECIMALS: "18"
       NEXT_PUBLIC_IS_TESTNET: "true"
       NEXT_PUBLIC_HOMEPAGE_CHARTS: "[]"
@@ -140,13 +140,12 @@ services:
       NEXT_PUBLIC_HOMEPAGE_HERO_BANNER_CONFIG:
         "{\"background\":[\"linear-gradient(13\
         5deg, #0F172A 0%, #1E293B 50%, #0EA5E9 100%)\"]}"
-      NEXT_PUBLIC_FOOTER_LINKS:
-        "[{\"title\":\"Fabric-X\",\"links\":[{\"text\":\"fabr\
-        ic-x\",\"url\":\"https://www.github.com/hyperledger/fabric-x\"},{\"text\
-        \":\"fabric-x-evm\",\"url\":\"https://www.github.com/hyperledger/fabric\
-        -x-evm\"}]},{\"title\":\"LF Decentralized
-        Trust\",\"links\":[{\"text\":\"lfdecentralizedtrust.org\",\"url\":\"htt\
-        ps://www.lfdecentralizedtrust.org/\"}]}]"
+      NEXT_PUBLIC_FOOTER_LINKS: '[
+        {"title":"Chaguar","links":[
+          {"text":"chaguar","url":"https://github.com/Chaguar/chaguar"},
+          {"text":"evm","url":"https://github.com/Chaguar/evm"}]},
+        {"title":"LF Decentralized Trust","links":[
+          {"text":"lfdecentralizedtrust.org","url":"https://www.lfdecentralizedtrust.org/"}]}]'
       NEXT_PUBLIC_VIEWS_TX_HIDDEN_FIELDS: '["value", "fee_currency",
         "gas_price", "tx_fee", "gas_fees", "burnt_fees", "L1_status",
         "batch"]'
