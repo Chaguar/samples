@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/Chaguar/committer/utils/serve"
 	"github.com/hyperledger/fabric-protos-go-apiv2/peer"
-	"github.com/hyperledger/fabric-x-committer/utils/serve"
 	sdk "github.com/hyperledger/fabric-x-sdk"
 	"github.com/hyperledger/fabric-x-sdk/blocks"
 	"github.com/hyperledger/fabric-x-sdk/endorsement"
@@ -55,7 +55,6 @@ type StateStore interface {
 	GetState(key string) ([]byte, error)
 	PutState(key string, value []byte) error
 	DelState(key string) error
-	AddLog(address []byte, topics [][]byte, data []byte)
 	Result() blocks.ReadWriteSet
 }
 
@@ -186,9 +185,28 @@ func (s *Service) ProcessProposal(ctx context.Context, prop *peer.SignedProposal
 		inv.ChaincodeVersion = "1.0"
 	}
 
-	// build a factory that closes over the per-request context and namespace
+	// build a factory that closes over the per-request context and namespace.
+	// Each store reads from a snapshot of the state at blockNum (0 means the latest block);
+	// the snapshots are closed once the executor is done.
+	var snapshots []state.Snapshot
+	defer func() {
+		for _, snap := range snapshots {
+			_ = snap.Close()
+		}
+	}()
 	newStore := func(blockNum uint64) (StateStore, error) {
-		return state.NewSimulationStore(ctx, s.readDB, inv.Namespace, blockNum, s.monotonicVersions)
+		if blockNum == 0 {
+			var err error
+			if blockNum, err = s.readDB.BlockNumber(ctx); err != nil {
+				return nil, err
+			}
+		}
+		snap, err := s.readDB.SnapshotAt(ctx, blockNum)
+		if err != nil {
+			return nil, err
+		}
+		snapshots = append(snapshots, snap)
+		return state.NewSimulationStore(snap, inv.Namespace, blockNum, s.monotonicVersions), nil
 	}
 
 	// execute the transaction

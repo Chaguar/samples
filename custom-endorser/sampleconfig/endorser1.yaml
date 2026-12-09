@@ -36,7 +36,7 @@ identity:
   msp-id: peer-org-0
   msp-dir: testdata/crypto/peerOrganizations/peer-org-0.com/users/client@peer-org-0.com/msp
 
-# The committer is the peer (Fabric) or sidecar endpoint (Fabric-X) that the endorser connects to to sync world state.
+# The committer is the peer (Fabric) or sidecar endpoint (Chaguar) that the endorser connects to to sync world state.
 committer:
   endpoint:
     host: localhost

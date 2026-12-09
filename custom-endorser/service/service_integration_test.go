@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hyperledger/fabric-x-committer/utils/serve"
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/config"
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/service"
+	"github.com/Chaguar/committer/utils/serve"
+	"github.com/Chaguar/samples/custom-endorser/config"
+	"github.com/Chaguar/samples/custom-endorser/service"
 	sdk "github.com/hyperledger/fabric-x-sdk"
 	"github.com/hyperledger/fabric-x-sdk/endorsement"
 	"github.com/hyperledger/fabric-x-sdk/fabrictest"
@@ -42,11 +42,11 @@ func TestFabricX(t *testing.T) {
 	runAll(t, newWithTestBackend(t, "fabric-x"))
 }
 
-// TestFabricXCommitter runs the full test corpus against a real Fabric-X
+// TestFabricXCommitter runs the full test corpus against a real Chaguar
 // committer. It is skipped automatically in short mode.
 func TestFabricXCommitter(t *testing.T) {
 	if testing.Short() {
-		t.Skip("skipping fabric-x committer tests in short mode")
+		t.Skip("skipping Chaguar committer tests in short mode")
 	}
 	grpclog.SetLoggerV2(grpclog.NewLoggerV2(io.Discard, os.Stderr, os.Stderr)) // silence GRPC logging
 	runAll(t, newTestCommitterSetup(t))
@@ -69,7 +69,7 @@ type endorserSetup struct {
 func newWithTestBackend(t *testing.T, networkType string) *endorserSetup {
 	t.Helper()
 
-	fnet, err := fabrictest.Start(t.Context(), "basic", networkType, fabrictest.Config{}, nil)
+	fnet, err := fabrictest.Start(t.Context(), networkType, fabrictest.Config{})
 	if err != nil {
 		t.Fatalf("fabrictest.Start: %v", err)
 	}
@@ -88,8 +88,8 @@ func newWithTestBackend(t *testing.T, networkType string) *endorserSetup {
 	return newSetup(t, cfg, []sdk.Signer{fabrictest.MockSigner{}}, fabrictest.MockSigner{}, fmt.Sprintf("127.0.0.1:%d", fnet.OrdererPort), network.TLSConfig{Mode: network.TLSModeNone}, "basic")
 }
 
-// newTestCommitterSetup returns a test setup pointed at a running Fabric-X committer.
-// It calls t.Skip if the committer is not reachable (start with: make start-x).
+// newTestCommitterSetup returns a test setup pointed at a running Chaguar committer.
+// It calls t.Skip if the committer is not reachable (start with: make start-network).
 func newTestCommitterSetup(t *testing.T) *endorserSetup {
 	t.Helper()
 
@@ -100,7 +100,7 @@ func newTestCommitterSetup(t *testing.T) *endorserSetup {
 	// Check if committer is reachable
 	conn, err := net.DialTimeout("tcp", peerAddr, time.Second)
 	if err != nil {
-		t.Fatal("fabric-x committer not running (start with make start-x)")
+		t.Fatal("Chaguar committer not running (start with make start-network)")
 	}
 	conn.Close()
 
@@ -268,7 +268,7 @@ func (s *endorserSetup) proposeAndSubmit(t *testing.T, args [][]byte) {
 
 // waitForValue polls the endorser via ExecuteTransaction until the given key
 // returns the expected value, or the timeout elapses. This is intentionally
-// block-agnostic: with a real Fabric-X committer, blocks are cut on a timer
+// block-agnostic: with a real Chaguar committer, blocks are cut on a timer
 // so the write may land in block N+k (k > 1), and waiting for a fixed block
 // number would be racy.
 func (s *endorserSetup) waitForValue(t *testing.T, key, expected string, timeout time.Duration) {
@@ -422,7 +422,7 @@ func testEndorserSetThenOverwrite(t *testing.T, s *endorserSetup) {
 // after the synchronizer has completed its initial sync with the peer.
 // This follows canonical Kubernetes readiness semantics.
 func TestWaitForReadyWaitsForSync(t *testing.T) {
-	fnet, err := fabrictest.Start(t.Context(), "basic", "fabric-x", fabrictest.Config{}, nil)
+	fnet, err := fabrictest.Start(t.Context(), "fabric-x", fabrictest.Config{})
 	if err != nil {
 		t.Fatalf("fabrictest.Start: %v", err)
 	}

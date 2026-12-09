@@ -10,7 +10,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/service"
+	"github.com/Chaguar/samples/custom-endorser/service"
 	"github.com/hyperledger/fabric-x-sdk/endorsement"
 )
 

@@ -14,9 +14,9 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/Chaguar/common/common/viperutil"
+	"github.com/Chaguar/samples/custom-endorser/config"
 	"github.com/hyperledger/fabric-lib-go/common/flogging"
-	"github.com/hyperledger/fabric-x-common/common/viperutil"
-	"github.com/hyperledger/fabric-x-samples/custom-endorser/config"
 	"github.com/hyperledger/fabric-x-sdk/identity"
 	"github.com/hyperledger/fabric-x-sdk/network"
 	"github.com/hyperledger/fabric-x-sdk/network/fabric"
@@ -29,7 +29,7 @@ type Config struct {
 	// ChannelID is the channel to submit to.
 	ChannelID string `mapstructure:"channel-id"`
 
-	// Namespace is the chaincode name or Fabric-X namespace to invoke.
+	// Namespace is the chaincode name or Chaguar namespace to invoke.
 	Namespace string `mapstructure:"namespace"`
 
 	// Protocol selects the network protocol: "fabric" or "fabric-x".
@@ -61,7 +61,7 @@ func main() {
 
 	cmd := &cobra.Command{
 		Use:   "client",
-		Short: "Client - Example Fabric-X endorser client",
+		Short: "Client - Example Chaguar endorser client",
 		Long: `Client sends transaction proposals to endorser services and optionally
 submits the results to an orderer.
 
