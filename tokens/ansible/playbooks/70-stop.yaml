@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-- name: Stop Hyperledger Fabric-X Committer
+- name: Stop Chaguar Committer
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.stop
 
-- name: Stop Hyperledger Fabric-X Orderer
+- name: Stop Chaguar Orderer
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.stop
 
-- name: Stop Hyperledger Fabric-X Committer Postgres
+- name: Stop Chaguar Committer Postgres
   ansible.builtin.import_playbook: hyperledger.fabricx.postgres.stop

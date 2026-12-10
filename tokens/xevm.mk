@@ -5,8 +5,8 @@
 #
 
 # PLATFORM=xevm is to PLATFORM=xdev what PLATFORM=evm is to PLATFORM=fabric3: the same devnet
-# Fabric-X network (see fabricx_dev.mk, which this mirrors) alongside a standalone anvil chain, so
-# the swap sample's owner nodes can hold a wallet on each and trade Fabric-X tokens for EVM tokens
+# Chaguar network (see fabricx_dev.mk, which this mirrors) alongside a standalone anvil chain, so
+# the swap sample's owner nodes can hold a wallet on each and trade Chaguar tokens for EVM tokens
 # via HTLC. The nodes are built with both the fabricx and evm tags (see Dockerfile and
 # common/sdk_x_evm.go); conf-xevm/*/core.yaml.tmpl is conf-xdev's configuration plus an evmtms,
 # rendered by scripts/setup_evm.sh.
@@ -67,7 +67,7 @@ stop-fabric:
 	@$(CONTAINER_CLI) rm -f anvil >/dev/null 2>&1 || true
 	@$(MAKE) -C $(DEVNET) stop
 
-# Teardown fabric-x and the EVM leg.
+# Teardown Chaguar and the EVM leg.
 .PHONY: teardown-fabric
 teardown-fabric: stop-fabric
 	@for d in "$(CONF_ROOT)"/*/ ; do \

@@ -13,9 +13,9 @@ import (
 	"reflect"
 
 	"github.com/LFDT-Panurus/panurus/token/services/config"
-	"github.com/LFDT-Panurus/panurus/token/services/network/fabricx/tms"
+	"github.com/LFDT-Panurus/panurus/token/services/network/chaguar/tms"
 	"github.com/hyperledger-labs/fabric-smart-client/node"
-	"github.com/hyperledger-labs/fabric-smart-client/platform/common/services/logging"
+	"github.com/hyperledger-labs/fabric-smart-client/pkg/logging"
 )
 
 var logger = logging.MustGetLogger()
@@ -28,7 +28,7 @@ func NewFSC(node *node.Node) *FabricSmartClient {
 	return &FabricSmartClient{node: node}
 }
 
-// Init must be called for fabric-x networks to initialize the token parameters on the ledger.
+// Init must be called for Chaguar networks to initialize the token parameters on the ledger.
 //
 // It deploys every TMS in core.yaml with the public parameters read from that TMS's
 // publicParameters.path, rather than calling the deployer's DeployTMSs. DeployTMSs (still the

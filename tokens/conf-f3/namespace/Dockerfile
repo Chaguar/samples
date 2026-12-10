@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-FROM golang:1.27.3-bookworm AS builder
+FROM golang:1.27.4-bookworm AS builder
 
 ENV GOCACHE=/go-cache \
     GOMODCACHE=/gomod-cache \
@@ -12,7 +12,7 @@ ENV GOCACHE=/go-cache \
 # Change the hash to checkout a different commit / version tag. It should be the same as in app/go.mod.
 RUN git clone https://github.com/LFDT-Panurus/panurus.git && \
     cd panurus && \
-    git checkout 3f9ac17739447aabe64e3f0702bf05cae7ab0861
+    git checkout 1dccb37feb7b4acfd617cf3fb861403b0862be62
 
 RUN --mount=type=cache,target=/gomod-cache \
     --mount=type=cache,target=/go-cache \

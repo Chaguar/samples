@@ -26,7 +26,7 @@ func AssertTokens(sp token.ServiceProvider, tx *ttx.Transaction, outputs *token.
 		tokenID := output.ID(token.RequestAnchor(tx.ID()))
 		isMe, err := tx.TokenService().SigService().IsMe(ctx, output.Owner)
 		assert.NoError(err, "failed checking if [%s] is me", output.Owner)
-		if output.Owner.Equal(id) || isMe {
+		if output.Owner.Equal(token.Identity(id)) || isMe {
 			// check it exists
 			toks, err := db.GetTokens(ctx, tokenID)
 			assert.NoError(err, "failed to retrieve token [%s]", tokenID)

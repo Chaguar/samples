@@ -14,7 +14,7 @@ import (
 
 	"github.com/hyperledger-labs/fabric-smart-client/node"
 	"github.com/hyperledger-labs/fabric-smart-client/pkg/utils/errors"
-	"github.com/hyperledger-labs/fabric-smart-client/platform/common/services/logging"
+	"github.com/hyperledger-labs/fabric-smart-client/pkg/logging"
 	"github.com/hyperledger-labs/fabric-smart-client/platform/view/services/endpoint"
 	"github.com/hyperledger-labs/fabric-smart-client/platform/view/services/id"
 	"github.com/LFDT-Panurus/panurus/token/services/storage/db/guard"
@@ -256,7 +256,7 @@ func (v *RedeemView) Call(vctx view.Context) (interface{}, error) {
 
 	err = tx.Redeem(vctx.Context(), senderWallet, tok.Type(v.TokenType), v.Quantity,
 		ttx.WithFSCIssuerIdentity(idProvider.Identity("issuer")),
-		ttx.WithIssuerPublicParamsPublicKey(issuers[0]),
+		ttx.WithIssuerPublicParamsPublicKey(view.Identity(issuers[0])),
 	)
 	if err != nil {
 		if strings.Contains(err.Error(), "insufficient funds") {
@@ -318,7 +318,9 @@ func (v *TransferView) Call(vctx view.Context) (interface{}, error) {
 			return nil, ErrCounterpartyAccountNotFound
 		}
 
-		recipient, err = w.GetRecipientIdentity(vctx.Context())
+		var r token.Identity
+		r, err = w.GetRecipientIdentity(vctx.Context())
+		recipient = view.Identity(r)
 		if err != nil {
 			logger.Errorf("failed getting %s identity from own node: %s", v.Recipient, err.Error())
 			return nil, ErrCounterpartyAccountNotFound
@@ -387,7 +389,8 @@ func getRemoteIdentity(vctx view.Context, recipientID, recipientNode string) (vi
 
 	// Request recipient identity from other node
 	logger.Infof("requesting [%s] identity from [%s]", recipientID, recipientNode)
-	recipient, err = ttx.RequestRecipientIdentity(vctx, view.Identity(recipientID))
+	r, err := ttx.RequestRecipientIdentity(vctx, view.Identity(recipientID))
+	recipient = view.Identity(r)
 	if err != nil {
 		if strings.Contains(err.Error(), "] not found") {
 			return recipient, ErrCounterpartyAccountNotFound

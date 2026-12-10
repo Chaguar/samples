@@ -41,11 +41,11 @@ function stop_network() {
     make teardown clean
 }
 
-## Initialize FabricX if needed
-function init_fabricx() {
+## Initialize Chaguar if needed
+function init_chaguar() {
     print_section_header "Initializing ${PLATFORM}..."
     # The endorser's readyz only reports its own HTTP server is up, not that the
-    # underlying Fabric-X network (real deployments run ~20 orderer/committer
+    # underlying Chaguar network (real deployments run ~20 orderer/committer
     # containers) has finished converging enough to accept the setup transaction
     # this triggers -- so the first call(s) here routinely 500 right after startup.
     # Retry with a longer window than curl_with_retry's default.
@@ -265,7 +265,7 @@ run_network
 sleep 10
 wait_for_services
 if [[ "$PLATFORM" == "fabricx" || "$PLATFORM" == "xdev" || "$PLATFORM" == "xevm" ]]; then
-    init_fabricx
+    init_chaguar
 fi
 run_test
 # The HTLC tests run on fabric3 by default; set HTLC_TEST=1 to run them on other platforms too

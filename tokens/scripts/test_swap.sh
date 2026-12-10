@@ -6,8 +6,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# End-to-end test for the HTLC swap between the Fabric(-X) and EVM legs of PLATFORM=evm (Fabric v3)
-# or PLATFORM=xevm (Fabric-X devnet): alice (owner1) holds TOK on the Fabric(-X) TMS (mytms), dan
+# End-to-end test for the HTLC swap between the Fabric/Chaguar and EVM legs of PLATFORM=evm (Fabric v3)
+# or PLATFORM=xevm (Chaguar devnet): alice (owner1) holds TOK on the Fabric or Chaguar TMS (mytms), dan
 # (owner2) holds ETOK on the anvil TMS (evmtms), and they trade across the two with a hash
 # time-locked contract, each claiming the other's lock by revealing the same pre-image. A second scenario exercises the timeout/reclaim path when the
 # counterparty never shows up.
@@ -111,9 +111,9 @@ function curl_with_retry() {
     done
 }
 
-## Commit the Fabric-X public parameters (PLATFORM=xevm only; on Fabric v3 the chaincode install
-## does it). Retried with a long window, see init_fabricx in scripts/test.sh.
-function init_fabricx() {
+## Commit the Chaguar public parameters (PLATFORM=xevm only; on Fabric v3 the chaincode install
+## does it). Retried with a long window, see init_chaguar in scripts/test.sh.
+function init_chaguar() {
     print_section_header "Initializing ${PLATFORM}..."
     CURL_MAX_ATTEMPTS=30 CURL_RETRY_SLEEP_SECONDS=5 curl_with_retry POST http://localhost:9300/endorser/init
 }
@@ -179,7 +179,7 @@ function run_issuance() {
     wait_for_balance 9600 dan ETOK "$EVMTMS_QS" 1000 "issuance credited dan on EVM"
 }
 
-## The successful swap: alice trades TOK (Fabric or Fabric-X) for dan's ETOK (EVM)
+## The successful swap: alice trades TOK (Fabric or Chaguar) for dan's ETOK (EVM)
 function run_successful_swap() {
     print_section_header "Run the successful swap"
 
@@ -266,7 +266,7 @@ run_network
 sleep 10
 wait_for_services
 if [[ "$PLATFORM" == "xevm" ]]; then
-    init_fabricx
+    init_chaguar
 fi
 run_issuance
 run_successful_swap

@@ -19,15 +19,15 @@ import (
 	dlog "github.com/LFDT-Panurus/panurus/token/core/zkatdlog/nogh/v1/driver"
 	"github.com/LFDT-Panurus/panurus/token/sdk"
 	tokensdk "github.com/LFDT-Panurus/panurus/token/sdk/dig"
-	"github.com/LFDT-Panurus/panurus/token/services/network/fabricx"
-	"github.com/LFDT-Panurus/panurus/token/services/network/fabricx/pp"
-	"github.com/LFDT-Panurus/panurus/token/services/network/fabricx/tms"
+	"github.com/LFDT-Panurus/panurus/token/services/network/chaguar"
+	"github.com/LFDT-Panurus/panurus/token/services/network/chaguar/pp"
+	"github.com/LFDT-Panurus/panurus/token/services/network/chaguar/tms"
 	"go.uber.org/dig"
 )
 
-// extraNetworkDrivers register network drivers next to the Fabric-X one. Empty unless the binary
+// extraNetworkDrivers register network drivers next to the Chaguar one. Empty unless the binary
 // is built with the evm tag too (PLATFORM=xevm, see sdk_x_evm.go).
-var extraNetworkDrivers []func(common.Container) error
+var extraNetworkDrivers []func(*dig.Container) error
 
 func NewSDK(registry services.Registry) *SDK {
 	return &SDK{SDK: tokensdk.NewFrom(fabricxsdk.NewSDK(registry))}
@@ -42,7 +42,7 @@ func (p *SDK) Install() error {
 		sdk.RegisterTokenDriverDependencies(p.Container()),
 		p.Container().Provide(dlog.NewTokenDriver, dig.Group("token-drivers")),
 		p.Container().Provide(dlog.NewValidatorDriver, dig.Group("validator-drivers")),
-		p.Container().Provide(fabricx.NewDriver, dig.Group("network-drivers")),
+		p.Container().Provide(chaguar.NewDriver, dig.Group("network-drivers")),
 		p.Container().Provide(tms.NewSubmitterFromFNS, dig.As(new(tms.Submitter))),
 		p.Container().Provide(tms.NewTMSDeployerService, dig.As(new(tms.DeployerService))),
 		p.Container().Provide(pp.NewPublicParametersService),
