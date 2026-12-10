@@ -43,8 +43,8 @@ teardown: teardown-app teardown-fabric
 test:
 	@./scripts/test.sh
 
-# Test the HTLC swap between the Fabric(-X) and EVM legs of PLATFORM=evm (Fabric v3) or
-# PLATFORM=xevm (Fabric-X devnet); any other PLATFORM falls back to evm. Brings its own network up
+# Test the HTLC swap between the Fabric/Chaguar and EVM legs of PLATFORM=evm (Fabric v3) or
+# PLATFORM=xevm (Chaguar devnet); any other PLATFORM falls back to evm. Brings its own network up
 # and down - run it on a clean checkout, not alongside another `make start`.
 .PHONY: test-swap
 test-swap:

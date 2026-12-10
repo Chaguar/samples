@@ -25,7 +25,7 @@ import (
 	"go.uber.org/dig"
 )
 
-// extraNetworkDrivers register network drivers next to the Fabric-X one. Empty unless the binary
+// extraNetworkDrivers register network drivers next to the Chaguar one. Empty unless the binary
 // is built with the evm tag too (PLATFORM=xevm, see sdk_x_evm.go).
 var extraNetworkDrivers []func(*dig.Container) error
 

@@ -150,7 +150,7 @@ export PATH="$PATH:$(pwd)/fabric-samples/bin"
 
 ## Default option: Chaguar with Ansible
 
-Use ansible scripts to deploy real distributed networks. For the sake of this sample, we included a simple network that runs on your laptop, but there is a wealth of options to deploy to separate VMs with ease. Checkout the [Fabric-x Ansible Collection](https://github.com/LF-Decentralized-Trust-labs/fabric-x-ansible-collection?tab=readme-ov-file#option-2-install-from-source) to learn more.
+Use ansible scripts to deploy real distributed networks. For the sake of this sample, we included a simple network that runs on your laptop, but there is a wealth of options to deploy to separate VMs with ease. Checkout the [Chaguar Ansible Collection](https://github.com/Chaguar/ansible-collection) to learn more.
 
 ### Requirements
 

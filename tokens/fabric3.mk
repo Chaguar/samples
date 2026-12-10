@@ -46,11 +46,11 @@ start-fabric:
 	INIT_REQUIRED="--init-required" "$(FABRIC_SAMPLES)/test-network/network.sh" deployCCAAS  -ccn token_namespace -ccp "$(abspath $$CONF_ROOT)/namespace" -cci "init"
 	./scripts/cp_fabric3.sh
 
-# Stop the targeted hosts (e.g. make fabric-x stop).
+# Stop the targeted hosts (e.g. make stop).
 .PHONY: stop-fabric
 stop-fabric: teardown-fabric
 
-# Teardown the targeted hosts (e.g. make fabric-x teardown).
+# Teardown the targeted hosts (e.g. make teardown).
 .PHONY: teardown-fabric
 teardown-fabric:
 	@"$(FABRIC_SAMPLES)/test-network/network.sh" down
@@ -60,6 +60,6 @@ teardown-fabric:
 	done
 	@$(CONTAINER_CLI) network inspect fabric_test >/dev/null 2>&1 && $(CONTAINER_CLI) network rm fabric_test || true
 
-# Restart the targeted hosts (e.g. make fabric-x restart).
+# Restart the targeted hosts (e.g. make restart).
 .PHONY: restart-fabric
 restart-fabric: teardown-fabric start-fabric

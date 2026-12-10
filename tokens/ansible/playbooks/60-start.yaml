@@ -6,14 +6,14 @@
 - name: Create necessary container networks
   ansible.builtin.import_playbook: hyperledger.fabricx.create_container_networks
 
-- name: Start Hyperledger Fabric-X Committer Postgres
+- name: Start Chaguar Committer Postgres
   ansible.builtin.import_playbook: hyperledger.fabricx.postgres.start
 
-- name: Start Hyperledger Fabric-X Orderer
+- name: Start Chaguar Orderer
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.start
 
-- name: Start Hyperledger Fabric-X Committer
+- name: Start Chaguar Committer
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.start
 
-- name: Create namespaces on Hyperledger Fabric-X Committer
+- name: Create namespaces on Chaguar Committer
   ansible.builtin.import_playbook: hyperledger.fabricx.fxconfig.create_namespaces

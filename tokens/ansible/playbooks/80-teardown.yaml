@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-- name: Teardown Hyperledger Fabric-X Committer
+- name: Teardown Chaguar Committer
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.teardown
 
-- name: Teardown Hyperledger Fabric-X Orderers
+- name: Teardown Chaguar Orderers
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.teardown
 
-- name: Teardown Hyperledger Fabric-X Committer Postgres
+- name: Teardown Chaguar Committer Postgres
   ansible.builtin.import_playbook: hyperledger.fabricx.postgres.teardown
 
 - name: Remove container networks

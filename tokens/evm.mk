@@ -53,11 +53,11 @@ start-fabric:
 	./scripts/cp_fabric3.sh
 	./scripts/setup_evm.sh "$(CONF_ROOT)"
 
-# Stop the targeted hosts (e.g. make fabric-x stop).
+# Stop the targeted hosts (e.g. make stop).
 .PHONY: stop-fabric
 stop-fabric: teardown-fabric
 
-# Teardown the targeted hosts (e.g. make fabric-x teardown).
+# Teardown the targeted hosts (e.g. make teardown).
 .PHONY: teardown-fabric
 teardown-fabric:
 	@"$(FABRIC_SAMPLES)/test-network/network.sh" down
@@ -69,6 +69,6 @@ teardown-fabric:
 	rm -rf "$(CONF_ROOT)/evm"
 	@$(CONTAINER_CLI) network inspect fabric_test >/dev/null 2>&1 && $(CONTAINER_CLI) network rm fabric_test || true
 
-# Restart the targeted hosts (e.g. make fabric-x restart).
+# Restart the targeted hosts (e.g. make restart).
 .PHONY: restart-fabric
 restart-fabric: teardown-fabric start-fabric

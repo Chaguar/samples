@@ -5,21 +5,21 @@
 #
 
 # ==================================================
-# Crypto material for Hyperledger Fabric-X
+# Crypto material for Chaguar
 # ==================================================
 - name: Generate crypto material with cryptogen
   ansible.builtin.import_playbook: hyperledger.fabricx.artifacts.build_crypto_material
 
-- name: Setup Hyperledger Fabric-X Orderers crypto
+- name: Setup Chaguar Orderers crypto
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.generate_crypto
 
-- name: Setup Hyperledger Fabric-X Committers Postgres crypto
+- name: Setup Chaguar Committers Postgres crypto
   ansible.builtin.import_playbook: hyperledger.fabricx.postgres.generate_crypto
 
-- name: Setup Hyperledger Fabric-X Committers crypto
+- name: Setup Chaguar Committers crypto
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.generate_crypto
 
-- name: Setup Hyperledger Fabric-X Loadgen crypto
+- name: Setup Chaguar Loadgen crypto
   ansible.builtin.import_playbook: hyperledger.fabricx.loadgen.generate_crypto
 
 # ==================================================
@@ -31,22 +31,22 @@
 # ==================================================
 # Build and transfer binaries for components running with bins
 # ==================================================
-- name: Build and transfer Fabric-X Orderer binaries
+- name: Build and transfer Chaguar Orderer binaries
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.binaries
 
-- name: Build and transfer Fabric-X Committer binaries
+- name: Build and transfer Chaguar Committer binaries
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.binaries
 
 # ==================================================
 # Transfer configuration files to remote nodes
 # ==================================================
-- name: Transfer Fabric-X Orderer configs
+- name: Transfer Chaguar Orderer configs
   ansible.builtin.import_playbook: hyperledger.fabricx.orderer.configs
 
-- name: Transfer Fabric-X Committer Postgres configs
+- name: Transfer Chaguar Committer Postgres configs
   ansible.builtin.import_playbook: hyperledger.fabricx.postgres.configs
 
-- name: Transfer Fabric-X Committer configs
+- name: Transfer Chaguar Committer configs
   ansible.builtin.import_playbook: hyperledger.fabricx.committer.configs
 
 - name: Transfer fxconfig configs

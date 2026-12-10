@@ -58,22 +58,22 @@ clean-fabric:
 		rm -rf "$$d/keys/fabric" "$$d/data"; \
 	done
 
-# Start fabric-x on the targeted hosts.
+# Start Chaguar on the targeted hosts.
 .PHONY: start-fabric
 start-fabric:
 	@$(CONTAINER_CLI) network inspect fabric_test >/dev/null 2>&1 || $(CONTAINER_CLI) network create fabric_test
 	ansible-playbook "$(PLAYBOOK_PATH)/60-start.yaml" --extra-vars '{"target_hosts": "$(TARGET_HOSTS)"}'
 
-# Stop the targeted hosts (e.g. make fabric-x stop).
+# Stop the targeted hosts (e.g. make stop).
 .PHONY: stop-fabric
 stop-fabric:
 	ansible-playbook "$(PLAYBOOK_PATH)/70-stop.yaml" --extra-vars '{"target_hosts": "$(TARGET_HOSTS)"}'
 
-# Teardown the targeted hosts (e.g. make fabric-x teardown).
+# Teardown the targeted hosts (e.g. make teardown).
 .PHONY: teardown-fabric
 teardown-fabric:
 	ansible-playbook "$(PLAYBOOK_PATH)/80-teardown.yaml" --extra-vars '{"target_hosts": "$(TARGET_HOSTS)"}'
 
-# Restart the targeted hosts (e.g. make fabric-x restart).
+# Restart the targeted hosts (e.g. make restart).
 .PHONY: restart-fabric
 restart-fabric: teardown-fabric start-fabric

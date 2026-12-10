@@ -14,7 +14,7 @@
 CONF_ROOT=conf-xdev
 export CONF_ROOT
 
-# devnet (../devnet) is the canonical Fabric-X network, used here unmodified. The full stack
+# devnet (../devnet) is the canonical Chaguar network, used here unmodified. The full stack
 # (real 4-party Arma orderer + Org1 committer), not devnet's single-container dev mode: FSC's
 # generic Fabric driver broadcasts through a BFT quorum and refuses anything under 4 orderers
 # (platform/fabric/core/generic/ordering/bft.go), which dev mode's lone mock orderer - standing
@@ -45,7 +45,7 @@ clean-fabric:
 		rm -rf "$$d/keys/fabric" "$$d/data"; \
 	done
 
-# Start fabric-x: devnet's full stack, then the token namespace. A fresh orderer/committer
+# Start Chaguar: devnet's full stack, then the token namespace. A fresh orderer/committer
 # fleet can take a beat past devnet's own readiness wait before it's truly ready to broadcast,
 # so retry namespace creation a few times rather than trust a single check; devnet's own target
 # is idempotent (it lists before it creates), so re-running it is always safe.
@@ -64,7 +64,7 @@ start-fabric:
 stop-fabric:
 	@$(MAKE) -C $(DEVNET) stop
 
-# Teardown fabric-x
+# Teardown Chaguar
 .PHONY: teardown-fabric
 teardown-fabric: stop-fabric
 
