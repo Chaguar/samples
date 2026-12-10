@@ -12,7 +12,7 @@ import (
 
 	"github.com/hyperledger-labs/fabric-smart-client/node"
 	"github.com/hyperledger-labs/fabric-smart-client/pkg/utils/errors"
-	"github.com/hyperledger-labs/fabric-smart-client/platform/common/services/logging"
+	"github.com/hyperledger-labs/fabric-smart-client/pkg/logging"
 	"github.com/hyperledger-labs/fabric-smart-client/platform/view/services/endpoint"
 	viewregistry "github.com/hyperledger-labs/fabric-smart-client/platform/view/services/view"
 	"github.com/hyperledger-labs/fabric-smart-client/platform/view/view"
@@ -146,7 +146,7 @@ func (v *IssueCashView) Call(vctx view.Context) (interface{}, error) {
 	if err = tx.Issue(
 		ctx,
 		wallet,
-		recipient,
+		view.Identity(recipient),
 		tok.Type(v.TokenType),
 		v.Quantity,
 	); err != nil {

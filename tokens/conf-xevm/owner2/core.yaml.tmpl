@@ -63,14 +63,18 @@ fabric:
         mspType: bccsp
         mspID: Org1MSP
         path: ./keys/fabric/user
-      - id: endorser1-endorsing
-        mspType: bccsp
-        mspID: Org1MSP
-        path: ./keys/fabric/endorser1
-      - id: endorser2-endorsing
-        mspType: bccsp
-        mspID: Org2MSP
-        path: ./keys/fabric/endorser2
+    # Each endorser's Fabric MSP identity, under the name of its FSC node, so that FSC-native
+    # endorsement collection (fsc_endorsement) accepts endorsements signed with it as that node's.
+    endpoint:
+      resolvers:
+        - name: endorser1
+          identity:
+            mspID: Org1MSP
+            path: ./keys/fabric/endorser1
+        - name: endorser2
+          identity:
+            mspID: Org2MSP
+            path: ./keys/fabric/endorser2
     # Client TLS for every connection on this network. devnet's committer-sidecar and
     # committer-query-service require mTLS; the peers, notificationService and queryService
     # endpoints below inherit this block field by field (FSC v0.22+), so it is set once here.

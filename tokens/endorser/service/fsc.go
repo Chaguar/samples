@@ -13,9 +13,9 @@ import (
 	"reflect"
 
 	"github.com/LFDT-Panurus/panurus/token/services/config"
-	"github.com/LFDT-Panurus/panurus/token/services/network/fabricx/tms"
+	"github.com/LFDT-Panurus/panurus/token/services/network/chaguar/tms"
 	"github.com/hyperledger-labs/fabric-smart-client/node"
-	"github.com/hyperledger-labs/fabric-smart-client/platform/common/services/logging"
+	"github.com/hyperledger-labs/fabric-smart-client/pkg/logging"
 )
 
 var logger = logging.MustGetLogger()
