@@ -11,7 +11,7 @@ name: chaguar-evm
 
 services:
   gateway:
-    image: ghcr.io/chaguar/evm:0.2.5
+    image: ghcr.io/chaguar/evm:0.3.0
     restart: unless-stopped
     container_name: gateway
     user: "${UID:-1000}:${GID:-1000}"
@@ -22,7 +22,6 @@ services:
     ports:
       - "127.0.0.1:8545:8545"
     volumes:
-      - ../devnet/crypto/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp:/user-msp:ro,Z
       - ../devnet/crypto/peerOrganizations/org1.example.com/users/User1@org1.example.com/tls:/user-tls:ro,Z
       - ../devnet/crypto/peerOrganizations/org1.example.com/peers/endorser.org1.example.com/msp:/endorser-msp:ro,Z
       - ../devnet/crypto/ordererOrganizations/orderer-org-1/msp/tlscacerts/tlsca.orderer-org-1-cert.pem:/crypto/orderer1-tls-ca.pem:ro,Z
@@ -43,7 +42,7 @@ services:
         condition: service_healthy
 
   endorser-org2:
-    image: ghcr.io/chaguar/evm:0.2.5
+    image: ghcr.io/chaguar/evm:0.3.0
     restart: unless-stopped
     container_name: endorser-org2
     user: "${UID:-1000}:${GID:-1000}"

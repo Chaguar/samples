@@ -1,9 +1,15 @@
 # Resolve this Makefile's own directory so paths work when called via make -C devnet.
 FABRICX_DIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
-# Container images
-TOOLS_IMAGE          ?= ghcr.io/chaguar/chaguar-tools:1.0.4
-ORDERER_IMAGE        ?= ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+# ─── Key algorithm ──────────────────────────────────────────────────────────
+# KEY_ALG selects the key algorithm of every CA, node and user that `make init` generates: the
+# post-quantum mldsa65 (default), mldsa44 or mldsa87, or ecdsa. Only init uses it.
+KEY_ALGS := mldsa44 mldsa65 mldsa87 ecdsa
+KEY_ALG  ?= mldsa65
+
+# ─── Container images ───────────────────────────────────────────────────────
+TOOLS_IMAGE          ?= ghcr.io/chaguar/chaguar-tools:1.0.5
+ORDERER_IMAGE        ?= ghcr.io/chaguar/orderer:1.0.13
 
 UID := $(shell id -u)
 GID := $(shell id -g)
@@ -15,6 +21,12 @@ COMPOSE         ?= docker compose
 RUN_AS          ?= --user "$(UID):$(GID)"
 COMPOSE_OVERRIDE ?=
 
+# The Chaguar tools run in containers, so nothing needs to be installed locally. Both mount this
+# directory at /config.
+TOOLS      = $(DOCKER) run --rm $(RUN_AS) -v "$(FABRICX_DIR):/config" $(TOOLS_IMAGE)
+ARMAGEDDON = $(DOCKER) run --rm $(RUN_AS) -v "$(FABRICX_DIR):/config" -v "$(FABRICX_DIR)/crypto:/crypto" \
+             --entrypoint /usr/local/bin/armageddon $(ORDERER_IMAGE)
+
 # Namespace init defaults — override on the command line or per-target below
 NS      ?= mynamespace
 POLICY  ?= AND('Org1MSP.member','Org2MSP.member')
@@ -22,30 +34,19 @@ NETWORK ?= chaguar
 
 # ─── Init ───────────────────────────────────────────────────────────────────
 
+# init copies crypto-config.yaml to crypto/gen/ with every PublicKeyAlgorithm set to KEY_ALG, then
+# generates the crypto material, the orderer's shared config and the genesis block from it.
 .PHONY: init
 init:
+	@if [ -z "$(filter $(KEY_ALG),$(KEY_ALGS))" ]; then echo "Error: KEY_ALG must be one of: $(KEY_ALGS)"; exit 1; fi
 	@rm -rf $(FABRICX_DIR)/crypto
-	@$(DOCKER) run --rm \
-		$(RUN_AS) \
-		-v "$(FABRICX_DIR):/config" \
-		$(TOOLS_IMAGE) \
-		cryptogen generate --config=/config/crypto-config.yaml --output=/config/crypto
-	@$(DOCKER) run --rm \
-		$(RUN_AS) \
-		-v "$(FABRICX_DIR):/config" \
-		-v "$(FABRICX_DIR)/crypto:/crypto" \
-		--entrypoint /usr/local/bin/armageddon \
-		$(ORDERER_IMAGE) \
-		createSharedConfigProto \
-		--sharedConfigYaml=/config/shared_config.yaml \
-		--output=/config/crypto/
-	@$(DOCKER) run --rm \
-		$(RUN_AS) \
-		-v "$(FABRICX_DIR):/config" \
-		$(TOOLS_IMAGE) \
-		configtxgen --channelID mychannel --profile OrgsChannel \
-		--outputBlock /config/crypto/config-block.pb.bin \
-		--configPath /config
+	@mkdir -p $(FABRICX_DIR)/crypto/gen
+	@sed 's/PublicKeyAlgorithm: .*/PublicKeyAlgorithm: $(KEY_ALG)/' \
+		$(FABRICX_DIR)/crypto-config.yaml > $(FABRICX_DIR)/crypto/gen/crypto-config.yaml
+	@$(TOOLS) cryptogen generate --config=/config/crypto/gen/crypto-config.yaml --output=/config/crypto
+	@$(ARMAGEDDON) createSharedConfigProto --sharedConfigYaml=/config/shared_config.yaml --output=/config/crypto/
+	@$(TOOLS) configtxgen --channelID mychannel --profile OrgsChannel \
+		--outputBlock /config/crypto/config-block.pb.bin --configPath /config
 
 .PHONY: clean
 clean:
@@ -147,32 +148,24 @@ stop-explorer:
 # Works with both backends: the test-committer exposes the same service aliases
 # as the full stack, so applications and fxconfig.yaml need no changes.
 
-define run-fxconfig
-	@$(DOCKER) run --rm --network $(NETWORK) \
-		$(RUN_AS) \
-		--env "FX_NS=$(NS)" \
-		--env "FX_POLICY=$(POLICY)" \
+# fxconfig runs on the chaguar network as Org1's User1, with the TLS material fxconfig.yaml expects.
+FXCONFIG_RUN = $(DOCKER) run --rm --network $(NETWORK) $(RUN_AS) \
+		--env "FX_NS=$(NS)" --env "FX_POLICY=$(POLICY)" \
 		-v "$(FABRICX_DIR)/fxconfig.yaml:/config/fxconfig.yaml:ro,Z" \
 		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/peers/fxconfig.org1.example.com/tls:/tls:ro,Z" \
 		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp:/msp:ro,Z" \
 		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/msp/tlscacerts/tlsca.org1.example.com-cert.pem:/org-tls-ca.pem:ro,Z" \
 		-v "$(FABRICX_DIR)/crypto/ordererOrganizations/orderer-org-1/msp/tlscacerts/tlsca.orderer-org-1-cert.pem:/orderer-tls-ca.pem:ro,Z" \
-		$(TOOLS_IMAGE) \
-		sh -c 'fxconfig namespace list --config=/config/fxconfig.yaml 2>/dev/null | grep -q ") $$FX_NS:" || \
+		$(TOOLS_IMAGE)
+
+define run-fxconfig
+	@$(FXCONFIG_RUN) sh -c 'fxconfig namespace list --config=/config/fxconfig.yaml 2>/dev/null | grep -q ") $$FX_NS:" || \
 		fxconfig namespace create "$$FX_NS" --policy="$$FX_POLICY" --endorse --submit --wait --config=/config/fxconfig.yaml'
 endef
 
 .PHONY: list-namespaces
 list-namespaces:
-	@$(DOCKER) run --rm --network $(NETWORK) \
-		$(RUN_AS) \
-		-v "$(FABRICX_DIR)/fxconfig.yaml:/config/fxconfig.yaml:ro,Z" \
-		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/peers/fxconfig.org1.example.com/tls:/tls:ro,Z" \
-		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp:/msp:ro,Z" \
-		-v "$(FABRICX_DIR)/crypto/peerOrganizations/org1.example.com/msp/tlscacerts/tlsca.org1.example.com-cert.pem:/org-tls-ca.pem:ro,Z" \
-		-v "$(FABRICX_DIR)/crypto/ordererOrganizations/orderer-org-1/msp/tlscacerts/tlsca.orderer-org-1-cert.pem:/orderer-tls-ca.pem:ro,Z" \
-		$(TOOLS_IMAGE) \
-		fxconfig namespace list --config=/config/fxconfig.yaml
+	@$(FXCONFIG_RUN) fxconfig namespace list --config=/config/fxconfig.yaml
 
 .PHONY: init-namespace-org1
 init-namespace-org1: POLICY = AND('Org1MSP.member')

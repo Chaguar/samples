@@ -15,7 +15,7 @@ services:
 
   orderer-party1-router:
     container_name: orderer-party1-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -43,7 +43,7 @@ services:
 
   orderer-party1-batcher:
     container_name: orderer-party1-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -75,7 +75,7 @@ services:
 
   orderer-party1-consenter:
     container_name: orderer-party1-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -98,7 +98,7 @@ services:
 
   orderer-party1-assembler:
     container_name: orderer-party1-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -128,7 +128,7 @@ services:
 
   orderer-party2-router:
     container_name: orderer-party2-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -156,7 +156,7 @@ services:
 
   orderer-party2-batcher:
     container_name: orderer-party2-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -188,7 +188,7 @@ services:
 
   orderer-party2-consenter:
     container_name: orderer-party2-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -211,7 +211,7 @@ services:
 
   orderer-party2-assembler:
     container_name: orderer-party2-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -241,7 +241,7 @@ services:
 
   orderer-party3-router:
     container_name: orderer-party3-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -269,7 +269,7 @@ services:
 
   orderer-party3-batcher:
     container_name: orderer-party3-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -301,7 +301,7 @@ services:
 
   orderer-party3-consenter:
     container_name: orderer-party3-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -324,7 +324,7 @@ services:
 
   orderer-party3-assembler:
     container_name: orderer-party3-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -354,7 +354,7 @@ services:
 
   orderer-party4-router:
     container_name: orderer-party4-router
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -382,7 +382,7 @@ services:
 
   orderer-party4-batcher:
     container_name: orderer-party4-batcher
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -414,7 +414,7 @@ services:
 
   orderer-party4-consenter:
     container_name: orderer-party4-consenter
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -437,7 +437,7 @@ services:
 
   orderer-party4-assembler:
     container_name: orderer-party4-assembler
-    image: ghcr.io/hyperledger/fabric-x-orderer:1.0.8
+    image: ghcr.io/chaguar/orderer:1.0.13
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -489,7 +489,7 @@ services:
   # validator no longer does this itself, so it must complete before validator/query start.
   # Safe to re-run; it exits 0 when the schema already exists.
   committer-init-db:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: "no"
     user: "${UID:-1000}:${GID:-1000}"
@@ -503,7 +503,7 @@ services:
       - chaguar
 
   committer-verifier:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -523,7 +523,7 @@ services:
       - chaguar
 
   committer-validator:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -548,7 +548,7 @@ services:
       - chaguar
 
   committer-coordinator:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -573,7 +573,7 @@ services:
       - chaguar
 
   committer-sidecar:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"
@@ -609,7 +609,7 @@ services:
       - chaguar
 
   committer-query-service:
-    image: ghcr.io/chaguar/committer:1.0.8
+    image: ghcr.io/chaguar/committer:1.0.9
     pull_policy: missing
     restart: unless-stopped
     user: "${UID:-1000}:${GID:-1000}"

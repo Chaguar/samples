@@ -31,9 +31,10 @@ CONTAINER_CLI ?= docker
 install-prerequisites-fabric:
 
 # Build all the artifacts, the binaries and transfer them to the remote hosts (e.g. make setup).
+# ECDSA: the Panurus and Fabric Smart Client versions used here only load ECDSA keys.
 .PHONY: setup-fabric
 setup-fabric:
-	@$(MAKE) -C $(DEVNET) init
+	@$(MAKE) -C $(DEVNET) init KEY_ALG=ecdsa
 	@CRYPTO_DIR=$(DEVNET)/crypto ./scripts/cp_xdev.sh
 
 # Clean all the artifacts (configs and bins) built on the controller node (e.g. make clean).

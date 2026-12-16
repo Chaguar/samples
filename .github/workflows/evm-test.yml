@@ -17,8 +17,12 @@ on:
 
 jobs:
   test:
-    name: EVM on Devnet
+    name: EVM on Devnet (${{ matrix.key_alg }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        key_alg: ["ecdsa", "mldsa65"]
     timeout-minutes: 30
     defaults:
       run:
@@ -34,7 +38,7 @@ jobs:
           version: v1.8.1
 
       - name: Init (crypto + genesis block)
-        run: make init
+        run: make init KEY_ALG=${{ matrix.key_alg }}
 
       - name: Start devnet, namespace and EVM gateway
         run: make start-node

@@ -21,7 +21,7 @@ If you only need an Ethereum-compatible RPC endpoint to develop or test against
 container is enough:
 
 ```shell
-docker run --rm -p 8545:8545 ghcr.io/chaguar/evm:0.2.5 testnode
+docker run --rm -p 8545:8545 ghcr.io/chaguar/evm:0.3.0 testnode
 ```
 
 The node is then available at `http://localhost:8545` (chain ID `31337`) with
@@ -38,6 +38,10 @@ make start    # start the network + Blockscout explorer
 ```
 
 To run without the block explorer use `make start-node` instead.
+
+Every Chaguar identity and TLS certificate uses post-quantum ML-DSA-65 keys by default. For ECDSA
+keys run `make init KEY_ALG=ecdsa` instead (see the [devnet README](../devnet/README.md#post-quantum-keys-ml-dsa)).
+The EVM side (accounts, transaction signatures) is unaffected.
 
 > [!NOTE]
 > Prefer Kubernetes? [kubernetes/](kubernetes/) deploys a Chaguar network and

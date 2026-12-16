@@ -17,8 +17,12 @@ on:
 
 jobs:
   test:
-    name: Devnet Integration Test
+    name: Devnet Integration Test (${{ matrix.key_alg }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        key_alg: ["ecdsa", "mldsa65"]
     defaults:
       run:
         working-directory: devnet
@@ -28,7 +32,30 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Init (crypto + genesis block)
-        run: make init
+        run: make init KEY_ALG=${{ matrix.key_alg }}
+
+      - name: Verify ML-DSA keys on the CA, node and user certificates
+        if: ${{ matrix.key_alg != 'ecdsa' }}
+        run: |
+          # ML-DSA needs OpenSSL >= 3.5, newer than the runner's: use Alpine's.
+          docker run --rm -v "$PWD/crypto:/crypto:ro" alpine:3.23 sh -ec '
+            apk add -q openssl
+            want="ML-DSA-65"
+            for f in \
+              /crypto/peerOrganizations/org1.example.com/ca/ca.org1.example.com-cert.pem \
+              /crypto/peerOrganizations/org1.example.com/tlsca/tlsca.org1.example.com-cert.pem \
+              /crypto/ordererOrganizations/orderer-org-1/orderers/party1/router.orderer-org-1/msp/signcerts/router.orderer-org-1-cert.pem \
+              /crypto/ordererOrganizations/orderer-org-1/orderers/party1/router.orderer-org-1/tls/server.crt \
+              /crypto/peerOrganizations/org1.example.com/peers/committer-sidecar.org1.example.com/tls/server.crt \
+              /crypto/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts/User1@org1.example.com-cert.pem \
+              /crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/Admin@org1.example.com-cert.pem; do
+              openssl x509 -noout -text -in "$f" | grep -q "Public Key Algorithm: $want" || { echo "not $want: $f"; exit 1; }
+            done
+            # No certificate may be left with another algorithm.
+            n=$(find /crypto -name "*.pem" -o -name "*.crt" | while read f; do
+              openssl x509 -noout -text -in "$f" | grep -m1 "Public Key Algorithm"; done | grep -vc "$want" || true)
+            [ "$n" -eq 0 ] || { echo "$n certificates without $want"; exit 1; }
+            echo "all certificates use $want"'
 
       - name: Start Org1
         run: make start
