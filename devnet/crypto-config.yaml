@@ -1,12 +1,16 @@
 ---
+# PublicKeyAlgorithm is the key algorithm of each CA, node and user set. `make init` copies this
+# file to crypto/gen/ with every value set to KEY_ALG (mldsa65, mldsa44, mldsa87 or ecdsa).
 OrdererOrgs:
   - Name: orderer-org-1
     Domain: orderer-org-1
     EnableNodeOUs: false
     CA:
       Hostname: ca
+      PublicKeyAlgorithm: mldsa65
     Specs:
       - Hostname: router
+        PublicKeyAlgorithm: mldsa65
         Party: party1
         SANS:
           - orderer-party1-router
@@ -16,6 +20,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: batcher1
+        PublicKeyAlgorithm: mldsa65
         Party: party1
         SANS:
           - orderer-party1-batcher
@@ -25,6 +30,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: consenter
+        PublicKeyAlgorithm: mldsa65
         Party: party1
         SANS:
           - orderer-party1-consenter
@@ -34,6 +40,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: assembler
+        PublicKeyAlgorithm: mldsa65
         Party: party1
         SANS:
           - orderer-party1-assembler
@@ -43,6 +50,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
 
   - Name: orderer-org-2
@@ -50,8 +58,10 @@ OrdererOrgs:
     EnableNodeOUs: false
     CA:
       Hostname: ca
+      PublicKeyAlgorithm: mldsa65
     Specs:
       - Hostname: router
+        PublicKeyAlgorithm: mldsa65
         Party: party2
         SANS:
           - orderer-party2-router
@@ -61,6 +71,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: batcher1
+        PublicKeyAlgorithm: mldsa65
         Party: party2
         SANS:
           - orderer-party2-batcher
@@ -70,6 +81,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: consenter
+        PublicKeyAlgorithm: mldsa65
         Party: party2
         SANS:
           - orderer-party2-consenter
@@ -79,6 +91,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: assembler
+        PublicKeyAlgorithm: mldsa65
         Party: party2
         SANS:
           - orderer-party2-assembler
@@ -88,6 +101,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
 
   - Name: orderer-org-3
@@ -95,8 +109,10 @@ OrdererOrgs:
     EnableNodeOUs: false
     CA:
       Hostname: ca
+      PublicKeyAlgorithm: mldsa65
     Specs:
       - Hostname: router
+        PublicKeyAlgorithm: mldsa65
         Party: party3
         SANS:
           - orderer-party3-router
@@ -106,6 +122,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: batcher1
+        PublicKeyAlgorithm: mldsa65
         Party: party3
         SANS:
           - orderer-party3-batcher
@@ -115,6 +132,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: consenter
+        PublicKeyAlgorithm: mldsa65
         Party: party3
         SANS:
           - orderer-party3-consenter
@@ -124,6 +142,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: assembler
+        PublicKeyAlgorithm: mldsa65
         Party: party3
         SANS:
           - orderer-party3-assembler
@@ -133,6 +152,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
 
   - Name: orderer-org-4
@@ -140,8 +160,10 @@ OrdererOrgs:
     EnableNodeOUs: false
     CA:
       Hostname: ca
+      PublicKeyAlgorithm: mldsa65
     Specs:
       - Hostname: router
+        PublicKeyAlgorithm: mldsa65
         Party: party4
         SANS:
           - orderer-party4-router
@@ -151,6 +173,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: batcher1
+        PublicKeyAlgorithm: mldsa65
         Party: party4
         SANS:
           - orderer-party4-batcher
@@ -160,6 +183,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: consenter
+        PublicKeyAlgorithm: mldsa65
         Party: party4
         SANS:
           - orderer-party4-consenter
@@ -169,6 +193,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: assembler
+        PublicKeyAlgorithm: mldsa65
         Party: party4
         SANS:
           - orderer-party4-assembler
@@ -178,6 +203,7 @@ OrdererOrgs:
           - 127.0.0.1
           - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
 
 PeerOrgs:
@@ -186,15 +212,18 @@ PeerOrgs:
     EnableNodeOUs: false
     CA:
       hostname: ca
+      PublicKeyAlgorithm: mldsa65
       SANS:
         - 0.0.0.0
         - localhost
         - 127.0.0.1
         - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
     Specs:
       - Hostname: committer-sidecar
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -202,6 +231,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-coordinator
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -209,6 +239,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-validator
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -216,6 +247,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-verifier
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -223,6 +255,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-query-service
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -230,6 +263,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: endorser
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -237,6 +271,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: fxconfig
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -244,6 +279,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-test
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -261,15 +297,18 @@ PeerOrgs:
     EnableNodeOUs: false
     CA:
       hostname: ca
+      PublicKeyAlgorithm: mldsa65
       SANS:
         - 0.0.0.0
         - localhost
         - 127.0.0.1
         - ::1
     Users:
+      PublicKeyAlgorithm: mldsa65
       Count: 1
     Specs:
       - Hostname: committer-org2-sidecar
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -277,6 +316,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-org2-coordinator
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -284,6 +324,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-org2-validator
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -291,6 +332,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-org2-verifier
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -298,6 +340,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: committer-org2-query-service
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0
@@ -305,6 +348,7 @@ PeerOrgs:
           - 127.0.0.1
           - ::1
       - Hostname: endorser
+        PublicKeyAlgorithm: mldsa65
         SANS:
           - host.docker.internal
           - 0.0.0.0

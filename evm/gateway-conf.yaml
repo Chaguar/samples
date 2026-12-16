@@ -38,9 +38,9 @@ gateway:
     - localhost
     - gateway
 
-  identity:
-    msp-id: Org1MSP
-    msp-dir: /user-msp
+  # No identity: the gateway submits unsigned envelopes, without a creator. The orderers and the
+  # committer authenticate it by its mTLS client certificate, and the namespace policy is met by the
+  # endorsements.
 
   database:
     connection-string: "file:/data/gateway.db"
